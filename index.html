@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMM760 | Week 2 | Activity 3 | Lean Canvas</title>
+
+  <style>
+    :root{
+      --teal:#00635e;
+      --navy:#0f4761;
+      --ink:#1f2a2e;
+      --muted:#4f5b60;
+      --line:#d6dde1;
+      --soft:#f3f4f5;
+      --card:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:#ffffff; line-height:1.45; }
+
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 14px; border-bottom:1px solid var(--line); background:#ffffff;
+      position:sticky; top:0; z-index:10;
+    }
+    .topbar__title{ display:flex; flex-direction:column; gap:2px; }
+    .unit{ font-weight:700; font-size:0.98rem; color:var(--teal); }
+    .activity{ font-weight:700; font-size:0.95rem; }
+
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .btn{
+      border:1px solid var(--line); background:#ffffff; color:var(--ink);
+      padding:8px 10px; border-radius:10px; font-weight:700; cursor:pointer;
+    }
+    .btn.primary{ background:var(--teal); border-color:var(--teal); color:#ffffff; }
+    .btn.secondary{ background:var(--navy); border-color:var(--navy); color:#ffffff; }
+    .btn:focus{ outline:3px solid #ffd54f; outline-offset:2px; }
+
+    .layout{
+      max-width:1200px; margin:0 auto; padding:14px;
+      display:grid; grid-template-columns: 1fr 280px; gap:14px;
+    }
+    @media (max-width: 980px){
+      .layout{ grid-template-columns:1fr; }
+      .sidebar{ order:2; }
+    }
+
+    .main{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    h1{ margin:0 0 6px 0; font-size:1.35rem; }
+    .intro{ margin:0 0 12px 0; color:var(--muted); }
+
+    .what{
+      background:var(--soft); border:1px solid var(--line); border-radius:12px;
+      padding:12px; margin:12px 0 14px;
+    }
+    .what__title{ font-weight:700; margin:0 0 6px 0; }
+
+    .hint{ color:var(--muted); margin:6px 0 10px 0; }
+
+    .downloadRow{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+      border:1px solid var(--line);
+      border-left:4px solid var(--teal);
+      border-radius:12px;
+      padding:10px 12px;
+      margin:10px 0 14px;
+      background:#ffffff;
+    }
+    .downloadRow a{
+      display:inline-block;
+      background:var(--teal);
+      color:#ffffff;
+      text-decoration:none;
+      font-weight:700;
+      padding:10px 12px;
+      border-radius:10px;
+    }
+    .downloadRow a:focus{ outline:3px solid #ffd54f; outline-offset:2px; }
+
+    .canvasGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){
+      .canvasGrid{ grid-template-columns:1fr; }
+    }
+
+    .block{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      background:#ffffff;
+      min-height:140px;
+    }
+    .block h3{
+      margin:0 0 8px 0;
+      font-size:1rem;
+      color:var(--ink);
+    }
+
+    .editable{
+      min-height:92px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#ffffff;
+    }
+    .editable:empty:before{
+      content: attr(data-placeholder);
+      color:#6b747a;
+      font-family:"Times New Roman", Times, serif;
+      font-style:italic;
+    }
+    .editable:focus{
+      outline:3px solid #ffd54f;
+      outline-offset:2px;
+    }
+
+    .sidebar{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      height: fit-content;
+      position:sticky;
+      top:72px;
+    }
+    .sidebar h2{ margin:0 0 10px 0; font-size:1.05rem; }
+    .progress{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+    .progress label{ display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
+    .small{ font-size:0.92rem; color:var(--muted); margin-top:10px; }
+
+    @media print{
+      .no-print{ display:none !important; }
+      .layout{ grid-template-columns:1fr; padding:0; }
+      .main{ border:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar no-print">
+    <div class="topbar__title">
+      <div class="unit">MMM760 Small Business Management</div>
+      <div class="activity">Week 2 – Activity 3: Lean Canvas</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="resetWorksheet()">Reset</button>
+      <button class="btn secondary" type="button" onclick="exportToWord('MMM760_W2_Activity3_Lean_Canvas')">Export to Word</button>
+      <button class="btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main" id="exportArea">
+      <h1>Lean Canvas</h1>
+      <p class="intro">Use the Lean Canvas to capture your business model assumptions on one page.</p>
+
+      <div class="what">
+        <div class="what__title">What you’re producing</div>
+        <ul>
+          <li>A draft Lean Canvas (9 blocks) for one idea.</li>
+          <li>Your key assumptions (what must be true for the idea to work).</li>
+        </ul>
+      </div>
+
+      <div class="downloadRow">
+        <div><strong>Download the Lean Canvas (PDF):</strong></div>
+        <a href="https://leanstack.s3.amazonaws.com/templates/lean-canvas-v4.pdf" target="_blank" rel="noopener">Open Lean Canvas (PDF)</a>
+        <div class="small">Opens in a new tab. You can use the PDF, or fill the version below.</div>
+      </div>
+
+      <h2>Optional: Fill the Lean Canvas online</h2>
+      <p class="hint">Short notes are enough. Export to Word when you finish.</p>
+
+      <div class="canvasGrid" aria-label="Lean Canvas grid">
+        <div class="block">
+          <h3>Problem</h3>
+          <div class="editable" contenteditable="true" data-placeholder="Top 1–3 problems"></div>
+        </div>
+        <div class="block">
+          <h3>Customer segments</h3>
+          <div class="editable" contenteditable="true" data-placeholder="Target customers (be specific)"></div>
+        </div>
+        <div class="block">
+          <h3>Unique value proposition</h3>
+          <div class="editable" contenteditable="true" data-placeholder="Clear promise / why choose you"></div>
+        </div>
+
+        <div class="block">
+          <h3>Solution</h3>
+          <div class="editable" contenteditable="true" data-placeholder="Top 1–3 features / actions"></div>
+        </div>
+        <div class="block">
+          <h3>Channels</h3>
+          <div class="editable" contenteditable="true" data-placeholder="How you reach customers"></div>
+        </div>
+        <div class="block">
+          <h3>Revenue streams</h3>
+          <div class="editable" contenteditable="true" data-placeholder="How you make money"></div>
+        </div>
+
+        <div class="block">
+          <h3>Cost structure</h3>
+          <div class="editable" contenteditable="true" data-placeholder="Main costs to deliver"></div>
+        </div>
+        <div class="block">
+          <h3>Key metrics</h3>
+          <div class="editable" contenteditable="true" data-placeholder="How you measure progress"></div>
+        </div>
+        <div class="block">
+          <h3>Unfair advantage</h3>
+          <div class="editable" contenteditable="true" data-placeholder="What is hard to copy?"></div>
+        </div>
+      </div>
+
+      <p class="small">Tip: Keep it simple and test the riskiest assumptions first.</p>
+    </main>
+
+    <aside class="sidebar no-print">
+      <h2>Progress</h2>
+      <ul class="progress">
+        <li><label><input type="checkbox"> Download the PDF or use the online canvas</label></li>
+        <li><label><input type="checkbox"> Fill all 9 blocks (short notes)</label></li>
+        <li><label><input type="checkbox"> Identify 3 riskiest assumptions</label></li>
+        <li><label><input type="checkbox"> Export to Word</label></li>
+      </ul>
+      <div class="small">Buttons are at the top of the page.</div>
+    </aside>
+  </div>
+
+  <script>
+    function resetWorksheet(){
+      document.querySelectorAll('.editable').forEach(el => el.innerHTML = '');
+      document.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
+    }
+
+    function exportToWord(filename){
+      const exportNode = document.getElementById('exportArea').cloneNode(true);
+
+      exportNode.querySelectorAll('.editable').forEach(el => {
+        const span = document.createElement('span');
+        span.textContent = (el.innerText || '').trim();
+        el.replaceWith(span);
+      });
+
+      const html =
+`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>${filename}</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;line-height:1.4;}
+  h1{font-size:18pt;margin:0 0 10px 0;}
+  h2{font-size:13pt;margin:16px 0 8px 0;}
+  h3{font-size:12pt;margin:0 0 6px 0;}
+  p{margin:6px 0;}
+  .block{border:1px solid #000;padding:8px;margin:8px 0;}
+</style>
+</head>
+<body>
+${exportNode.innerHTML}
+</body>
+</html>`;
+
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
